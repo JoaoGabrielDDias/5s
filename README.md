@@ -12,3 +12,6 @@ Checklist global em `confere5s_master.configuracoes` (ou banco master configurad
 
 ## 3.1.1
 Corrige sobrescrita dos eventos de Administração Master e Sair pelo menu de navegação.
+
+## 3.2
+Login por código da loja e senha; master usa sua senha atual. PINs de usuários ativos da mesma loja devem ser distintos; duplicidade impede login até redefinição pelo Master. Limite de 100 usuários ativos por loja nesta versão. Backup por loja selecionada, sem credenciais, importação com revisão e proteção de semanas fechadas. Arquivos até 3,5 MB. Indicador de requisições. Testar em ambiente de homologação.
