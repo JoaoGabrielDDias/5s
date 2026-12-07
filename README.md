@@ -15,3 +15,12 @@ Corrige sobrescrita dos eventos de Administração Master e Sair pelo menu de na
 
 ## 3.2
 Login por código da loja e senha; master usa sua senha atual. PINs de usuários ativos da mesma loja devem ser distintos; duplicidade impede login até redefinição pelo Master. Limite de 100 usuários ativos por loja nesta versão. Backup por loja selecionada, sem credenciais, importação com revisão e proteção de semanas fechadas. Arquivos até 3,5 MB. Indicador de requisições. Testar em ambiente de homologação.
+
+## 3.3 — gravação de avaliações
+POST saveAudit grava uma avaliação em transação com confirmação majority e incrementa a revisão. O navegador mantém uma avaliação pendente por loja em localStorage e tenta novamente ao abrir ou recuperar conexão. Não limpe os dados do navegador enquanto houver pendência. Conflitos exigem intervenção; não sobrescrevemos outra avaliação. Outras operações ainda usam o fluxo antigo de estado completo. Teste em loja fictícia, incluindo perda de conexão, recarga e dois aparelhos. Não homologado em Atlas/Vercel.
+
+## 4.0 beta
+Menu rolável com Master no topo, login reformulado, Sobre e voltar ao topo. Visão regional exclusiva Master, por mês, com aderência ponderada pelos critérios aplicáveis e quantidade de avaliações. Falhas por loja são indicadas. Sem alterações no esquema de dados. Testar em celular e desktop, inclusive login master e usuário comum, antes de produção. PWA, notificações, armazenamento externo de fotos e 2FA não incluídos. Mantém fila de uma avaliação pendente por loja/aparelho da 3.3.
+
+## 4.1 beta parcial
+Configure MFA_ENCRYPTION_KEY na Vercel com 32 bytes hex aleatórios (node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"). Preserve a chave em backup seguro. Master pode ativar TOTP por chave manual e guardar códigos de recuperação. Não há QR nem desativação pela interface. PWA básica sem cache de dados. Fila anterior permanece limitada a uma avaliação. Notificações, fotos antes/depois, auditoria completa e central de versões ainda não implementadas. Testar em ambiente separado.
