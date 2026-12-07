@@ -9,3 +9,6 @@ Teste com lojas fictícias: criação, login, bloqueio, redefinição, isolament
 
 ## 3.1
 Checklist global em `confere5s_master.configuracoes` (ou banco master configurado). Apenas Master publica; usuários autenticados leem ao abrir/recarregar. Os critérios locais antigos ficam preservados, mas deixam de ser utilizados; revise e publique os critérios desejados no painel Master. Histórico mantém seus critérios originais quando registrados. Backup e lixeira retirados da navegação; recuperação emergencial aparece apenas se a sincronização falhar. Testar em ambiente de homologação antes de atualizar produção.
+
+## 3.1.1
+Corrige sobrescrita dos eventos de Administração Master e Sair pelo menu de navegação.
