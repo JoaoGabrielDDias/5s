@@ -6,3 +6,6 @@ Administração: entre com master/admin e senha existente. Abra Administração 
 Perfis/conquistas e inteligência foram ocultados; demonstração e limpeza total foram retiradas da interface. Dados existentes permanecem.
 
 Teste com lojas fictícias: criação, login, bloqueio, redefinição, isolamento entre lojas e gravação de auditoria. npm install; npm test. Não homologado em Atlas/Vercel. PIN tem risco residual; não há MFA. Histórico completo ainda trafega na API.
+
+## 3.1
+Checklist global em `confere5s_master.configuracoes` (ou banco master configurado). Apenas Master publica; usuários autenticados leem ao abrir/recarregar. Os critérios locais antigos ficam preservados, mas deixam de ser utilizados; revise e publique os critérios desejados no painel Master. Histórico mantém seus critérios originais quando registrados. Backup e lixeira retirados da navegação; recuperação emergencial aparece apenas se a sincronização falhar. Testar em ambiente de homologação antes de atualizar produção.
