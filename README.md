@@ -24,3 +24,6 @@ Menu rolável com Master no topo, login reformulado, Sobre e voltar ao topo. Vis
 
 ## 4.1 beta parcial
 Configure MFA_ENCRYPTION_KEY na Vercel com 32 bytes hex aleatórios (node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"). Preserve a chave em backup seguro. Master pode ativar TOTP por chave manual e guardar códigos de recuperação. Não há QR nem desativação pela interface. PWA básica sem cache de dados. Fila anterior permanece limitada a uma avaliação. Notificações, fotos antes/depois, auditoria completa e central de versões ainda não implementadas. Testar em ambiente separado.
+
+### 4.3 Beta
+Dashboard diário separado do relatório mensal, cobertura e aderência independentes, semana até hoje sem ausências justificadas ou dias futuros no cálculo. Plano de ação desativado e não gerado em novas avaliações; dados antigos preservados. Backend e fluxo de gravação 4.2 mantidos.
