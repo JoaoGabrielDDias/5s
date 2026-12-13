@@ -1,0 +1,6 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {resolveLogin}=require('../lib/unified-login');
+const data=[{_id:'master:admin',role:'super',active:true},{_id:'a',store:'0254',login:'111',role:'admin',active:true},{_id:'b',store:'0254',login:'222',role:'seller',active:true},{_id:'c',store:'other',login:'222',role:'seller',active:true}];
+const match=(x,q)=>Object.entries(q).every(([k,v])=>typeof v==='object'?v.$in.includes(x[k]):x[k]===v);const db=rows=>({findOne:async q=>rows.find(x=>match(x,q))||null,find:q=>({limit:n=>({toArray:async()=>rows.filter(x=>match(x,q)).slice(0,n)})})});
+test('master usa somente conta super existente',async()=>{assert.equal((await resolveLogin(db(data),'0254','105400'))._id,'master:admin');assert.equal(await resolveLogin(db(data.slice(1)),'0254','105400'),null)});
+test('gestor e vendedor identificados por loja e matrícula',async()=>{assert.equal((await resolveLogin(db(data),'0254','111')).role,'admin');assert.equal((await resolveLogin(db(data),'other','222'))._id,'c');assert.equal(await resolveLogin(db(data),'other','111'),null)});
+test('colisão e conta bloqueada não autenticam',async()=>{assert.equal(await resolveLogin(db([...data,{...data[1],login:'222'}]),'0254','222'),null);assert.equal(await resolveLogin(db([{...data[1],active:false}]),'0254','111'),null)});
