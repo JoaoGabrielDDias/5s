@@ -1,6 +1,6 @@
 {
   "name": "confere5s-cloud",
-  "version": "4.9.0-beta",
+  "version": "5.0.0-beta",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.js"
