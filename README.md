@@ -36,3 +36,10 @@ Use código real da loja, matrícula e senha. Master: matrícula 105400, senha M
 
 ## 5.4 Professional Experience
 Dashboard de gestão com indicadores diários e semanais separados, cobertura por dia, ranking parcial e atalhos. Central Master com abas de visão regional, usuários, segurança e dados/checklist, busca de lojas e indicadores de falha de consulta. Tema claro compartilhado e ajustes responsivos. API, autenticação e persistência mantidas da 5.1. Não há migração de banco. Testes unitários existentes e sintaxe validados; testes de navegador e integração real pendentes. Não inclui otimização de consultas MongoDB nem novos índices.
+
+## 6.4 BETA
+- Ranking semanal (segunda a domingo, mínimo de 3 avaliações, empate por nota), comparativo com semana anterior e medalhas automáticas. Semanas que cruzam meses usam a semana completa, até a data atual.
+- Câmera e galeria combináveis, até duas fotos. Mantida a compressão JPEG existente (800 px, qualidade 0,55), pois a alteração de compressão não foi selecionada.
+- Master: selecione loja 254/0254, abra Cadastrar Andreza e defina PIN individual de seis dígitos. Nenhuma conta existente é sobrescrita. Andreza pode alterar o PIN pelo menu. Não há troca obrigatória nesta versão. O avaliador de novos registros é definido no servidor pela sessão; históricos permanecem.
+- Central de armazenamento Master: consulta dbStats/collStats das bases cadastradas, dados e índices, contagem e bytes Base64 das fotos de avaliações, por mês. Estimativa lógica, não necessariamente igual ao Atlas; depende de permissões dos comandos. Sem migração ou alteração de variáveis de ambiente.
+- Antes de publicar: sincronize pendências e exporte backup. Teste câmera em Android/iOS e permissões Atlas em ambiente de teste.
